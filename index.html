@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Amaoh Peter Atuah | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+         <a href="#home" class="logo">Amoah<span>.</span></a>
+
+        <nav class="nav" id="nav"> 
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+            <a href="#journey">Journey</a>
+            <a href="#projects">Projects</a>
+            <a href="RS-BrightQuest/index.html">RS-BrightQuest</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
+    </header>
+   
+
+    <div>
+<img src="image/IMG_8975.jpg" class="image avatar" alt="Photo of Amoah Peter">
+    </div>
+
+   
+ <section id="home" class="hero">
+ <h1 class="name">Hello, I'm <span class="highlight">Amoah Peter Atuah</span></h1>
+ <p class="role-line">My work spans <span id="role">education</span></p>
+ <div class="intro-marquee" role="region" aria-label="Introduction">
+    <div class="intro-track">
+        <p class="description">I am an educator, instructional designer and software developer currently advancing my studies in ICT Education and Software Engineering at UEW.</p>
+        <p class="description" aria-hidden="true">I am an educator, instructional designer and software developer currently advancing my studies in ICT Education and Software Engineering at UEW.</p>
+    </div>
+ </div>
+
+    <div class="bot">
+    <a href="#projects" class="button">View my projects</a>
+    <a href="#contact" class="button">Contact me</a>
+    </div>
+   
+</section>
+
+
+ <section id="about">
+<h2 class="name">About Me</h2>
+<p class="description">I am a passionate web developer with experience in creating dynamic and user friendly websites.</p>
+<p class="description">  I bridge classroom pedagogy with practical software archieture
+        building management systems, desktop applications and responsive interfaces
+        that solve real world problems.</p>
+ </section>
+
+
+<section id="skills" class="skills-section">
+    <h2 class="name">Skills</h2>
+
+    <div class="skills-grid">
+        <article class="skill-group" aria-labelledby="frontend-skills">
+            <div class="skill-group-header">
+                <h3 id="frontend-skills">Frontend</h3>
+                <span class="skill-count">03 skills</span>
+            </div>
+            <ul class="mycard">
+                <li class="card">HTML</li>
+                <li class="card">CSS</li>
+                <li class="card">React</li>
+            </ul>
+        </article>
+
+        <article class="skill-group" aria-labelledby="backend-skills">
+            <div class="skill-group-header">
+                <h3 id="backend-skills">Programming and Backend</h3>
+                <span class="skill-count">04 skills</span>
+            </div>
+            <ul class="mycard">
+                <li class="card">Java</li>
+                <li class="card">Python</li>
+                <li class="card">VB.NET</li>
+                <li class="card">SQL/MySQL</li>
+            </ul>
+        </article>
+
+        <article class="skill-group" aria-labelledby="education-skills">
+            <div class="skill-group-header">
+                <h3 id="education-skills">Education and Design</h3>
+                <span class="skill-count">03 skills</span>
+            </div>
+            <ul class="mycard">
+                <li class="card">Instructional Design</li>
+                <li class="card">Curriculum / Lesson Planning</li>
+                <li class="card">Desktop Applications</li>
+            </ul>
+        </article>
+    </div>
+</section>
+
+
+<section id="projects" class="projects-section" aria-labelledby="projects-title">
+    <h2 class="name" id="projects-title">Projects</h2>
+    <p class="projects-intro">A selection of software and digital experiences I have worked on.</p>
+
+    <div class="projects-marquee" role="region" aria-label="Selected projects">
+        <div class="project-track">
+            <div class="project-card-group" id="project-list"></div>
+        </div>
+    </div>
+</section>
+
+
+<section id="contact" class="section">
+<h2 class="name">Contact</h2>
+ <form class="form" id="contact-form" novalidate>
+      
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Your name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" placeholder="Say hello"></textarea>
+
+      <button type="submit" class="btn">Send message</button>
+
+      
+      <p id="form-message" class="form-message" aria-live="polite"></p>
+    </form>
+</section>
+
+<section id="journey">
+<h2 class="name">Journey</h2>
+<p class="description">My journey in web development started with learning the basics of HTML and CSS. Over time, I will expanded my skills to include JavaScript and various frameworks. I am continuously learning and improving my skills to create better web experiences.</p>
+<p class="description">Thanks to GDGoC UEW for the opportunity to learn and grow as a web developer.</p>
+
+<ol class="dot">
+    <li class="cardmy">Learning HTML and CSS</li>
+    <p class="description">The very beginning of my web development journey. Which happened on day one of the Bootcamp.</p>
+    
+    <li class="cardmy">Exploring JavaScript</li>
+    <p class="description">Discovering the power of client-side programming.</p>
+    
+    <li class="cardmy">Working on a full portfolio website</li>
+    <p class="description">Putting my skills to the test by creating a complete web project.</p>
+</ol>
+
+</section>
+
+
+
+<footer class="foot">
+    <p class="copy-right">© <span id="year">2026</span> Amoah Peter Atuah. All rights reserved.</p>
+   <div class="fot">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+  <a href="#journey">Journey</a>
+   </div> 
+
+   <div>
+ <h5>Find me online</h5>
+    <p class="footer-links">
+      <a href="https://github.com" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+      <a href="https://twitter.com" target="_blank">Twitter</a>
+    </p>
+  </div>
+
+
+</footer>
+
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+
+</body>
+</html>

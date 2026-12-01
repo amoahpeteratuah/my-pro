@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5546c8">
+  <meta name="description" content="RS-BrightQuest: an offline-friendly learning adventure for curious children.">
+  <title>RS-BrightQuest | Little Steps, Big Wins</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="RS-BrightQuest home"><span class="brand-mark">✦</span><span>RS-<b>BrightQuest</b></span></a>
+      <div class="top-actions">
+        <span id="active-player" class="player-chip hidden"></span>
+        <button id="sound-toggle" class="icon-button" type="button" aria-pressed="true" title="Toggle sound">🔊 Sound</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="welcome-screen" class="screen welcome-screen">
+        <div class="welcome-art" aria-hidden="true"><span>🚀</span><span>⭐</span><span>🦊</span></div>
+        <p class="eyebrow">LEARN • PLAY • GROW</p>
+        <h1>Little steps.<br><span>Big discoveries.</span></h1>
+        <p class="lead">Welcome to RS-BrightQuest, where every challenge is a new adventure. Choose a nickname and let your imagination take flight!</p>
+        <form id="create-player-form" class="player-form">
+          <label for="nickname">Your player nickname</label>
+          <input id="nickname" name="nickname" maxlength="18" minlength="1" placeholder="e.g. StarExplorer" autocomplete="off" required>
+          <label for="age-band">Choose your age group</label>
+          <select id="age-band" name="ageBand">
+            <option value="young">5–7 years</option>
+            <option value="middle" selected>8–10 years</option>
+            <option value="older">11–13 years</option>
+          </select>
+          <button class="button button-primary button-wide" type="submit">Start my adventure <span>➜</span></button>
+        </form>
+        <p class="privacy-note">No email, real name or internet connection needed. Your game progress stays in this browser on this device.</p>
+        <div id="saved-players" class="saved-players hidden">
+          <h2>Continue an adventure</h2>
+          <div id="saved-player-list" class="saved-player-list"></div>
+        </div>
+      </section>
+
+      <section id="home-screen" class="screen hidden">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow">YOUR ADVENTURE HUB</p>
+            <h1>Hey, <span id="welcome-name">Explorer</span>! 👋</h1>
+            <p>Every question you try helps your brain grow. Pick a world and explore!</p>
+          </div>
+          <div class="hero-mascot" aria-hidden="true">🦊</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">⭐</span><strong id="total-stars">0</strong><span>Total stars</span></article>
+          <article class="stat-card"><span class="stat-icon">🗺️</span><strong id="levels-completed">0</strong><span>Levels completed</span></article>
+          <article class="stat-card"><span class="stat-icon">🏅</span><strong id="badge-count">0</strong><span>Badges earned</span></article>
+        </div>
+        <div class="section-heading">
+          <div><p class="eyebrow">PICK YOUR DESTINATION</p><h2>Learning worlds</h2></div>
+          <button id="switch-player" class="button button-quiet" type="button">Switch player</button>
+        </div>
+        <div id="world-grid" class="world-grid"></div>
+        <section class="achievement-panel">
+          <div class="section-heading"><div><p class="eyebrow">YOUR TROPHY SHELF</p><h2>Achievements</h2></div></div>
+          <div id="achievement-list" class="achievement-list"><p class="muted">Your first achievement is waiting. Keep exploring!</p></div>
+        </section>
+        <section class="parent-panel">
+          <div><p class="eyebrow">GROWN-UPS</p><h2>Parent corner</h2><p>See this player's learning summary and manage local profiles.</p></div>
+          <button id="parent-open" class="button button-secondary" type="button">Open parent corner</button>
+        </section>
+      </section>
+
+      <section id="world-screen" class="screen hidden">
+        <button class="back-link" data-go="home-screen" type="button">← Back to worlds</button>
+        <div class="world-heading">
+          <div><p id="world-eyebrow" class="eyebrow">LEARNING WORLD</p><h1 id="world-title">Number Ninja</h1><p id="world-description"></p></div>
+          <div id="world-emoji" class="world-emoji">🔢</div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>Choose a level</h2></div><span class="small-note">Earn 3/5 stars to unlock the next level</span></div>
+        <div id="level-grid" class="level-grid"></div>
+      </section>
+
+      <section id="game-screen" class="screen hidden">
+        <div class="game-topline">
+          <button id="exit-game" class="back-link" type="button">← Exit level</button>
+          <span id="game-world-label" class="game-pill">NUMBER NINJA</span>
+          <span id="game-star-count" class="game-pill">⭐ 0</span>
+        </div>
+        <div class="game-progress"><div id="game-progress-fill"></div></div>
+        <div class="question-card">
+          <div class="question-meta"><span id="question-type" class="eyebrow">BRAIN CHALLENGE</span><span id="question-count" class="small-note">1 of 5</span></div>
+          <div id="question-illustration" class="question-illustration">🧠</div>
+          <h2 id="question-text">Ready for a challenge?</h2>
+          <p id="question-hint" class="question-hint"></p>
+          <div id="answer-options" class="answer-options"></div>
+          <div id="answer-feedback" class="answer-feedback" aria-live="polite"></div>
+          <button id="next-question" class="button button-primary hidden" type="button">Next challenge ➜</button>
+        </div>
+        <p class="encouragement">Remember: mistakes are part of learning. Give it your best try! 💜</p>
+      </section>
+
+      <section id="result-screen" class="screen hidden">
+        <div class="result-card">
+          <div class="result-mascot">🎉🏆</div>
+          <p class="eyebrow">ADVENTURE REPORT</p>
+          <h1 id="result-title">Level complete!</h1>
+          <p id="result-message" class="lead"></p>
+          <div class="result-score"><span>⭐</span><strong id="result-stars">0</strong><small>stars earned this round</small></div>
+          <div id="result-new-badges" class="achievement-list"></div>
+          <button id="result-continue" class="button button-primary button-wide" type="button">Back to learning world</button>
+          <button id="result-home" class="button button-quiet button-wide" type="button">Adventure home</button>
+        </div>
+      </section>
+
+      <section id="parent-screen" class="screen hidden">
+        <button class="back-link" data-go="home-screen" type="button">← Back to adventure</button>
+        <div class="parent-header"><p class="eyebrow">GROWN-UPS ONLY</p><h1>Parent corner</h1><p>Simple progress information stored on this device.</p></div>
+        <div class="parent-summary">
+          <div><span>Player</span><strong id="parent-player-name">—</strong></div>
+          <div><span>Age group</span><strong id="parent-age">—</strong></div>
+          <div><span>Total stars</span><strong id="parent-stars">0</strong></div>
+          <div><span>Levels completed</span><strong id="parent-levels">0</strong></div>
+        </div>
+        <h2>Progress by learning world</h2>
+        <div id="parent-world-progress" class="parent-world-progress"></div>
+        <div class="parent-tools">
+          <button id="export-data" class="button button-secondary" type="button">Export progress backup</button>
+          <button id="reset-player" class="button button-danger" type="button">Reset this player's progress</button>
+        </div>
+        <p class="privacy-note">This is a basic parent information screen, not a password-protected parental control system. Use it with adult supervision on shared devices.</p>
+      </section>
+    </main>
+    <footer class="footer">RS-BrightQuest · Made for curious minds · Play kindly, keep learning 💜</footer>
+  </div>
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
