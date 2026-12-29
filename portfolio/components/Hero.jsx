@@ -3,7 +3,7 @@
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
 
-const workLines = ["education", "instructional design", "software development"];
+const workLines = ["education", "instructional design", "software engineering", "applied AI", "cybersecurity foundations"];
 
 export default function Hero({ introComplete }) {
   const section = useRef(null);
@@ -52,7 +52,7 @@ export default function Hero({ introComplete }) {
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-12 gap-4">
         <div className="col-span-12 md:col-span-9">
           <p data-reveal className="mb-5 text-[10px] uppercase tracking-[0.28em] text-[var(--accent)]">
-            Educator / Instructional Designer / Software Developer
+            Educator / AI Enthusiast / Software Engineer / Cybersecurity Learner
           </p>
           <h1 data-reveal className="max-w-5xl text-[clamp(3.25rem,9vw,8.5rem)] font-bold leading-[0.82] tracking-[-0.075em]">
             Amoah Peter
@@ -65,7 +65,7 @@ export default function Hero({ introComplete }) {
             <span ref={line} className="font-medium text-[var(--accent)]">{workLines[lineIndex]}</span>
           </div>
           <p data-reveal className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)] md:text-base">
-            I bridge classroom pedagogy with practical software architecture, building management systems, desktop applications and responsive interfaces that solve real-world problems.
+            I bridge education and software engineering, building practical management systems and exploring applied AI with a growing focus on cybersecurity.
           </p>
           <div data-reveal className="mt-8 flex flex-wrap gap-3">
             <a href="#projects" className="rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--text)]">View my projects</a>

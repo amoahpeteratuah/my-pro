@@ -5,9 +5,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 
 const steps = [
-  ["Learning HTML and CSS", "Day one of the GDGoC UEW bootcamp"],
-  ["Exploring JavaScript", "Building confidence with client-side programming"],
-  ["Building a full portfolio website", "Bringing learning, design and software together"],
+  ["Learning C++, Java, JavaScript, HTML and CSS", "The very day I was introduced to programming and the web. I first programmed in C++ and Java, then explored web development with HTML, CSS and JavaScript."],
+  ["Exploring React and JavaScript", "Building confidence with client-side programming and the React framework, I built small projects and explored the JavaScript ecosystem."],
+  ["Building a full portfolio website", "With my spirit of never giving up, I brought learning, design and software together"],
+  ["Studying ICT Education and Software Engineering at UEW", "I am currently studying ICT Education and Software Engineering at the University of Education, Winneba, Ghana. Thanks to all my lecturers and mentors for the guidance and support."],
+  ["Exploring applied AI and cybersecurity", "I am also currently exploring applied AI and cybersecurity, building practical software and learning to secure it. After taking inspiration from my Ethics and security lectures"],
 ];
 
 export default function Journey() {
@@ -52,8 +54,9 @@ export default function Journey() {
           ))}
         </div>
         <p className="mt-8 border-t border-[var(--line)] pt-8 text-lg text-[var(--muted)] md:ml-[20%]">
-          Thanks to <span className="text-[var(--text)]">GDGoC UEW</span> for the opportunity to learn and grow.
+          Thanks to <span className="text-[var(--text)]">GDGoC UEW</span> for the opportunity to learn and grow. Always believe in <span className="text-[var(--text)]"> yourself</span> ,you can do it
         </p>
+        
       </div>
     </section>
   );

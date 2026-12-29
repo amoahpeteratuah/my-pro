@@ -1,7 +1,8 @@
 "use client";
 
 import gsap from "gsap";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Certifications from "./Certifications";
 
 const links = [
   ["About", "#about"],
@@ -14,8 +15,11 @@ const links = [
 export default function Navbar({ introComplete }) {
   const nav = useRef(null);
   const menu = useRef(null);
+  const certificationTrigger = useRef(null);
+  const overlayLock = useRef(false);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [certificationsOpen, setCertificationsOpen] = useState(false);
 
   useEffect(() => {
     if (!introComplete) return;
@@ -35,8 +39,17 @@ export default function Navbar({ introComplete }) {
       ease: "power4.inOut",
       pointerEvents: open ? "auto" : "none",
     });
-    document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
+
+  useEffect(() => {
+    if (open || certificationsOpen) {
+      document.body.style.overflow = "hidden";
+      overlayLock.current = true;
+    } else if (overlayLock.current) {
+      document.body.style.overflow = "";
+      overlayLock.current = false;
+    }
+  }, [open, certificationsOpen]);
 
   useEffect(() => {
     const updateNavbar = () => setScrolled(window.scrollY > 80);
@@ -44,6 +57,12 @@ export default function Navbar({ introComplete }) {
     window.addEventListener("scroll", updateNavbar, { passive: true });
     return () => window.removeEventListener("scroll", updateNavbar);
   }, []);
+
+  const showCertifications = (event) => {
+    certificationTrigger.current = event.currentTarget;
+    setCertificationsOpen(true);
+  };
+  const closeCertifications = useCallback(() => setCertificationsOpen(false), []);
 
   return (
     <>
@@ -62,6 +81,9 @@ export default function Navbar({ introComplete }) {
           <a href="/RS-BrightQuest/index.html" className="hidden rounded-full border border-[var(--line)] px-4 py-2 text-xs text-[var(--text)] transition-colors hover:border-[var(--accent)] md:inline-flex">
             RS-BrightQuest
           </a>
+          <button type="button" onClick={showCertifications} aria-haspopup="dialog" aria-controls="certifications-dialog" className="hidden rounded-full border border-[var(--accent)] px-4 py-2 text-xs text-[var(--text)] transition-colors hover:bg-[var(--accent)]/10 md:inline-flex">
+            Certifications
+          </button>
           <button type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)} className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] md:hidden">
             <span className="text-xs">{open ? "Close" : "Menu"}</span>
           </button>
@@ -76,7 +98,15 @@ export default function Navbar({ introComplete }) {
         <a href="/RS-BrightQuest/index.html" className="mt-4 rounded-full border border-[var(--accent)] px-5 py-3 text-sm">
           RS-BrightQuest
         </a>
+        <button type="button" onClick={showCertifications} aria-haspopup="dialog" aria-controls="certifications-dialog" className="rounded-full border border-[var(--accent)] px-5 py-3 text-sm text-[var(--text)]">
+          Certifications
+        </button>
       </div>
+      <Certifications
+        open={certificationsOpen}
+        onClose={closeCertifications}
+        triggerRef={certificationTrigger}
+      />
     </>
   );
 }

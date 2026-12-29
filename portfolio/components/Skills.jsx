@@ -5,9 +5,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 
 const groups = [
+  ["Education","2",["Instructional Design","Curriculum / Lesson Planning"]],
   ["Frontend", "3", ["HTML", "CSS", "React"]],
-  ["Programming and Backend", "4", ["Java", "Python", "VB.NET", "SQL / MySQL"]],
-  ["Education and Design", "3", ["Instructional Design", "Curriculum / Lesson Planning", "Desktop Applications"]],
+  ["Backend", "2", ["SQL", "MySQL"]],
+  ["Programming", "4", ["JavaScript", "Python", "C++", "Java"]],
+  ["Foundations and Security", "3", ["Introduction to Technology leadership", "Introduction to Cybersecurity","Basics in data and communication"]],
 ];
 
 export default function Skills() {

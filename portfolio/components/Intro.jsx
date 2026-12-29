@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const SESSION_KEY = "portfolio-intro-seen";
-const roles = ["Educator", "Designer", "Developer"];
+const roles = ["Educator", "AI Enthusiast", "Developer", "Cybersecurity Learner"];
 
 export default function Intro({ onComplete }) {
   const overlay = useRef(null);

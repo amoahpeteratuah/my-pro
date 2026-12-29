@@ -29,13 +29,13 @@ export const metadata = {
     title,
     description,
     siteName: "Amoah Peter Atuah",
-    images: ["/image/amoah-photo.jpg"],
+    images: ["/image/amoah-cartoon.png"],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/image/amoah-photo.jpg"],
+    images: ["/image/amoah-cartoon.png"],
   },
   icons: {
     icon: "/icon.svg",

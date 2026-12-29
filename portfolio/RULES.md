@@ -24,7 +24,7 @@ ABOUT ME (use this as the real content)
   5. Pharmacy Manager Stock: inventory interface tracking medicine quantities and expiry dates. (stock.png)
   Featured card: RS-BrightQuest (my game). Links to the static build at /RS-BrightQuest/index.html. Place that folder in /public and open it with a plain <a>, not next/link.
 - Journey (timeline): Learning HTML and CSS (day one of the GDGoC UEW bootcamp) > Exploring JavaScript (client-side programming) > Building a full portfolio website. Credit: "Thanks to GDGoC UEW for the opportunity to learn and grow."
-- Profile photo: /public/image/IMG_8975.jpg
+- Profile photo: /public/image/amoah-cartoon.png
 - Links: GitHub https://github.com/amoahpeteratuah, LinkedIn https://www.linkedin.com/in/peteramoahatuah, X https://x.com/Mr_True7
 - Fix the typos from my old files: "Amaoh" in the title, "archieture", "I will expanded".
 

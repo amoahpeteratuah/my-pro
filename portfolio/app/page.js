@@ -26,7 +26,7 @@ export default function HomePage() {
       <Intro onComplete={handleIntroComplete} />
       <Cursor />
       <Navbar introComplete={introComplete} />
-      <Scene3D />
+      <Scene3D introComplete={introComplete} />
       <main className="relative z-10" data-intro-complete={introComplete}>
         <Hero introComplete={introComplete} />
         <About />

@@ -29,8 +29,8 @@ export default function About() {
     <section ref={section} id="about" aria-label="About" className="px-6 py-32 md:px-10 md:py-44">
       <div className="mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-6">
         <div data-about-reveal className="col-span-12 md:col-span-5">
-          <div className="relative aspect-square max-w-md overflow-hidden rounded-full border border-[var(--line)]">
-            <Image src="/image/amoah-photo.jpg" alt="Amoah Peter Atuah" fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" priority={false} />
+          <div className="relative aspect-square max-w-md overflow-hidden rounded-full border border-[var(--accent)]/60 shadow-[0_0_40px_rgba(59,130,246,0.18)]">
+            <Image src="/image/amoah-cartoon.png" alt="Cartoon portrait of Amoah Peter Atuah" width={640} height={640} sizes="(max-width: 768px) 100vw, 40vw" className="h-full w-full object-cover" priority={false} />
           </div>
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-7">
@@ -39,11 +39,11 @@ export default function About() {
             Building at the meeting point of <span className="font-[var(--font-display)] italic font-normal">learning</span> and technology.
           </h2>
           <div data-about-reveal className="mt-8 grid gap-5 text-sm leading-7 text-[var(--muted)] md:grid-cols-2">
-            <p>I am Amoah Peter Atuah, an educator, instructional designer and software developer based in Accra, Ghana.</p>
-            <p>I am studying ICT Education and Software Engineering at UEW and bring 5+ years of experience with the Ghana Education Service.</p>
+            <p>I am Amoah Peter Atuah, an educator, an AI enthusiast, software engineer and cybersecurity learner based in Kumasi, Ghana.</p>
+            <p>Studying ICT Education and Software Engineering at UEW, I bring 5+ years of experience in education and building practical software while expanding into security.</p>
           </div>
           <div data-about-reveal className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {["5+ years in education", "3 core disciplines", "UEW student"].map((stat) => (
+            {["5+ years in education", "4 core disciplines", "UEW student"].map((stat) => (
               <div key={stat} className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-4 text-xs text-[var(--text)]">{stat}</div>
             ))}
           </div>
